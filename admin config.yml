@@ -1,0 +1,19 @@
+backend:
+  name: git-gateway
+  branch: main # Mude para 'master' se a branch principal do seu GitHub for master
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "noticias"
+    label: "Notícias"
+    folder: "content/noticias"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Chapéu / Categoria", name: "category", widget: "select", options: ["Cinema", "Música", "Literatura", "Fotografia", "Regional", "Artes Plásticas"]}
+      - {label: "Data da Publicação", name: "date", widget: "datetime"}
+      - {label: "Imagem de Destaque", name: "thumbnail", widget: "image"}
+      - {label: "Corpo da Notícia", name: "body", widget: "markdown"}
